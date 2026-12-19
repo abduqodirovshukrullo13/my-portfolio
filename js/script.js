@@ -17,7 +17,7 @@ menuToggle.addEventListener("click", () => {
     navLinks.classList.toggle("active");
 
     const isOpen = navLinks.classList.contains("active");
-    menuToggle.textContent = isOpen ? "✕" : "☰";
+    menuToggle.textContent = isOpen ? "✕" : "☰"; 
 });
 
 // Close menu after clicking a link
