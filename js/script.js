@@ -1,63 +1,128 @@
 
-const themeToggle = document.getElementById("themeToggle");
-const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
+// ================================
+// 1. DARK / LIGHT MODE
+// ================================
 
-// Save theme
+const themeToggle = document.getElementById("themeToggle");
+const body = document.body;
+
+// Oldin tanlangan mavzuni tekshirish
 const savedTheme = localStorage.getItem("portfolio-theme");
 
 if (savedTheme === "light") {
-    document.body.classList.add("light");
-    themeToggle.textContent = "☾";
+    body.classList.add("light-theme");
+    themeToggle.textContent = "🌙";
+} else {
+    themeToggle.textContent = "☀️";
 }
 
+// Mavzuni almashtirish
 themeToggle.addEventListener("click", () => {
-    document.body.classList.toggle("light");
+    body.classList.toggle("light-theme");
 
-    const isLight = document.body.classList.contains("light");
+    const isLight = body.classList.contains("light-theme");
 
-    themeToggle.textContent = isLight ? "☾" : "☀";
+    themeToggle.textContent = isLight ? "🌙" : "☀️";
 
     localStorage.setItem(
         "portfolio-theme",
         isLight ? "light" : "dark"
     );
 });
-// Mobile menu
+
+
+// ================================
+// 2. MOBILE MENU
+// ================================
+
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
 menuToggle.addEventListener("click", () => {
     navLinks.classList.toggle("active");
 
-    const isOpen = navLinks.classList.contains("active");
-    menuToggle.textContent = isOpen ? "✕" : "☰"; 
+    menuToggle.textContent =
+        navLinks.classList.contains("active") ? "✕" : "☰";
 });
 
-// Close menu after clicking a link
-navLinks.querySelectorAll("a").forEach(link => {
+// Menyudagi havola bosilganda menyuni yopish
+document.querySelectorAll(".nav-links a").forEach(link => {
     link.addEventListener("click", () => {
         navLinks.classList.remove("active");
         menuToggle.textContent = "☰";
     });
 });
 
-// Automatic year
-document.getElementById("year").textContent =
-    new Date().getFullYear();
-// Scroll reveal animation
+
+// ================================
+// 3. AUTOMATIC YEAR
+// ================================
+
+const currentYear = document.getElementById("currentYear");
+
+currentYear.textContent = new Date().getFullYear();
+
+
+// ================================
+// 4. SCROLL ANIMATIONS
+// ================================
+
+const animatedElements = document.querySelectorAll(
+    ".section-heading, .about-card, .skill-card, .project-card, .contact-content"
+);
+
+animatedElements.forEach(element => {
+    element.style.opacity = "0";
+    element.style.transform = "translateY(25px)";
+    element.style.transition = "opacity .7s ease, transform .7s ease";
+});
 
 const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
-            entry.target.classList.add("show");
+            entry.target.style.opacity = "1";
+            entry.target.style.transform = "translateY(0)";
+
             observer.unobserve(entry.target);
         }
     });
 }, {
-    threshold: 0.15
+    threshold: 0.12
 });
 
-document.querySelectorAll(
-    ".section, .skill-card, .project-card"
-).forEach(element => {
-    element.classList.add("reveal");
+animatedElements.forEach(element => {
     observer.observe(element);
 });
+
+
+// ================================
+// 5. ACTIVE NAVIGATION
+// ================================
+
+const sections = document.querySelectorAll("main section[id]");
+const navigationLinks = document.querySelectorAll(".nav-links a");
+
+window.addEventListener("scroll", () => {
+    let currentSection = "";
+
+    sections.forEach(section => {
+        const sectionTop = section.offsetTop - 130;
+        const sectionBottom = sectionTop + section.offsetHeight;
+
+        if (
+            window.scrollY >= sectionTop &&
+            window.scrollY < sectionBottom
+        ) {
+            currentSection = section.getAttribute("id");
+        }
+    });
+
+    navigationLinks.forEach(link => {
+        link.style.color =
+            link.getAttribute("href") === `#${currentSection}`
+                ? "var(--primary)"
+                : "";
+    });
+});
+
+console.log("Shukrullo Developer Portfolio ishga tushdi!");

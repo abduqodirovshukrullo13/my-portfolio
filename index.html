@@ -4,187 +4,367 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Personal portfolio website">
-    <title>My Portfolio | Developer</title>
+
+    <title>Shukrullo Developer | Portfolio</title>
+
+    <meta name="description" content="Shukrullo Developer — Full Stack Developer portfolio">
 
     <link rel="stylesheet" href="css/style.css">
-    <script src="js/script.js" defer></script>
 </head>
 <body>
 
     <!-- NAVBAR -->
     <header class="header">
         <nav class="navbar container">
-            <a href="#home" class="logo">DEV<span>.</span></a>
+
+            <a href="#home" class="logo">
+                Shukrullo<span>.</span>
+            </a>
 
             <ul class="nav-links" id="navLinks">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#contact">Contact</a></li>
+                <li><a href="#home">Bosh sahifa</a></li>
+                <li><a href="#about">Men haqimda</a></li>
+                <li><a href="#skills">Ko‘nikmalar</a></li>
+                <li><a href="#projects">Loyihalar</a></li>
+                <li><a href="#contact">Bog‘lanish</a></li>
             </ul>
 
             <div class="nav-actions">
-                <button id="themeToggle" class="theme-btn" aria-label="Change theme">☀</button>
-                <button id="menuToggle" class="menu-btn" aria-label="Open menu">☰</button>
+                <button id="themeToggle" class="theme-btn" aria-label="Mavzuni almashtirish">
+                    ☀️
+                </button>
+
+                <button id="menuToggle" class="menu-btn" aria-label="Menyuni ochish">
+                    ☰
+                </button>
             </div>
+
         </nav>
     </header>
 
+
+    <!-- HERO -->
     <main>
-        <!-- HERO -->
+
         <section class="hero container" id="home">
+
             <div class="hero-content">
-                <span class="eyebrow">HELLO, I'M A DEVELOPER</span>
+
+                <div class="status">
+                    <span class="status-dot"></span>
+                    Portfolio sahifamga xush kelibsiz!
+                </div>
 
                 <h1>
-                    Building Digital
-                    <span>Experiences.</span>
+                    Salom, men <span>Shukrullo</span>
                 </h1>
 
+                <h2>
+                    Full Stack Developer
+                </h2>
+
                 <p>
-                    Salom! Men zamonaviy va kreativ veb-saytlar
-                    yaratishga qiziqadigan dasturchiman.
-                    Bu mening shaxsiy portfolio saytim.
+                    Men dasturlashga qiziqaman va zamonaviy,
+                    qulay hamda foydali dasturlar yaratishni o‘rganaman.
                 </p>
 
                 <div class="hero-buttons">
                     <a href="#projects" class="btn primary-btn">
-                        My Projects →
+                        Loyihalarim →
                     </a>
-                    <a href="#contact" class="btn secondary-btn">
-                        Contact Me
+
+                    <a href="#about" class="btn secondary-btn">
+                        Men haqimda
                     </a>
                 </div>
 
-                <div class="social-links">
-                    <a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                    <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+                <div class="hero-socials">
+                    <a href="https://github.com/abduqodirovshukrullo13/my-portfolio"
+                       target="_blank" rel="noopener noreferrer">
+                        GitHub ↗
+                    </a>
+                    <span>•</span>
+                    <span>Uzbekistan</span>
                 </div>
+
             </div>
 
-            <div class="hero-visual">
-                <div class="profile-card">
-                    <div class="profile-icon">👨‍💻</div>
-                    <h2>Creative Developer</h2>
-                    <p>Turning ideas into digital products.</p>
-                    <div class="status">
-                        <span></span> Available for projects
+            <div class="hero-card">
+
+                <div class="code-window">
+
+                    <div class="window-top">
+                        <div class="window-dots">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                        <p>developer.js</p>
                     </div>
+
+                    <div class="code-content">
+                        <p><span class="code-purple">const</span> developer = {</p>
+
+                        <p class="indent">
+                            name: <span class="code-green">"Shukrullo"</span>,
+                        </p>
+
+                        <p class="indent">
+                            role: <span class="code-green">"Full Stack Developer"</span>,
+                        </p>
+
+                        <p class="indent">
+                            level: <span class="code-green">"Beginner"</span>,
+                        </p>
+
+                        <p class="indent">
+                            passion: <span class="code-green">"Coding"</span>
+                        </p>
+
+                        <p>};</p>
+
+                        <br>
+
+                        <p>
+                            <span class="code-purple">console</span>.log(
+                        </p>
+
+                        <p class="indent code-green">
+                            "Welcome to my portfolio!"
+                        </p>
+
+                        <p>);</p>
+                    </div>
+
+                    <div class="code-footer">
+                        <span>● Online</span>
+                        <span>JavaScript</span>
+                    </div>
+
                 </div>
-                <div class="floating-code">&lt;/&gt;</div>
+
+                <div class="floating-icon icon-one">💻</div>
+                <div class="floating-icon icon-two">⚡</div>
+                <div class="floating-icon icon-three">🚀</div>
+
             </div>
+
         </section>
+
 
         <!-- ABOUT -->
         <section class="section container" id="about">
-            <span class="eyebrow">GET TO KNOW ME</span>
-            <h2 class="section-title">About <span>Me</span></h2>
 
-            <div class="about-content">
-                <div class="about-number">01</div>
-                <div>
-                    <h3>I'm a passionate developer.</h3>
-                    <p>
-                        Men dasturlashni o‘rganaman va yangi texnologiyalar
-                        bilan ishlashni yaxshi ko‘raman. Maqsadim —
-                        foydali, chiroyli va sifatli raqamli mahsulotlar yaratish.
-                    </p>
-                </div>
+            <div class="section-heading">
+                <span class="section-label">TANISHUV</span>
+                <h2>Men haqimda</h2>
+                <p>Qiziqishlarim va dasturlash olamidagi yo‘lim.</p>
             </div>
+
+            <div class="about-card">
+
+                <div class="about-avatar">
+                    👨‍💻
+                </div>
+
+                <div class="about-text">
+                    <h3>Shukrullo Developer</h3>
+
+                    <p>
+                        Men dasturlashga qiziqaman va zamonaviy dasturlar
+                        yarataman. Hozirda web dasturlash, frontend va
+                        backend texnologiyalarini o‘rganib bormoqdaman.
+                        Maqsadim — foydali va sifatli loyihalar yaratish.
+                    </p>
+
+                    <div class="about-tags">
+                        <span>Creative</span>
+                        <span>Developer</span>
+                        <span>Learning</span>
+                    </div>
+                </div>
+
+            </div>
+
         </section>
+
 
         <!-- SKILLS -->
-        <section class="section container" id="skills">
-            <span class="eyebrow">MY EXPERTISE</span>
-            <h2 class="section-title">My <span>Skills</span></h2>
+        <section class="section skills-section" id="skills">
 
-            <div class="skills-grid">
-                <div class="skill-card">
-                    <span>🌐</span>
-                    <h3>HTML5</h3>
-                    <p>Web structure</p>
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="section-label">TEXNOLOGIYALAR</span>
+                    <h2>Mening ko‘nikmalarim</h2>
+                    <p>O‘rganayotgan va foydalanayotgan texnologiyalarim.</p>
                 </div>
-                <div class="skill-card">
-                    <span>🎨</span>
-                    <h3>CSS3</h3>
-                    <p>Modern styling</p>
+
+                <div class="skills-grid">
+
+                    <div class="skill-card">
+                        <span class="skill-icon">🌐</span>
+                        <h3>HTML</h3>
+                        <p>Web sahifalar tuzilishi</p>
+                    </div>
+
+                    <div class="skill-card">
+                        <span class="skill-icon">🎨</span>
+                        <h3>CSS</h3>
+                        <p>Zamonaviy web dizayn</p>
+                    </div>
+
+                    <div class="skill-card">
+                        <span class="skill-icon">⚡</span>
+                        <h3>JavaScript</h3>
+                        <p>Interaktiv funksiyalar</p>
+                    </div>
+
+                    <div class="skill-card">
+                        <span class="skill-icon">🐍</span>
+                        <h3>Python</h3>
+                        <p>Dasturlash tili</p>
+                    </div>
+
+                    <div class="skill-card">
+                        <span class="skill-icon">🚀</span>
+                        <h3>Django</h3>
+                        <p>Backend framework</p>
+                    </div>
+
+                    <div class="skill-card">
+                        <span class="skill-icon">🔧</span>
+                        <h3>Git & GitHub</h3>
+                        <p>Versiyalarni boshqarish</p>
+                    </div>
+
                 </div>
-                <div class="skill-card">
-                    <span>⚡</span>
-                    <h3>JavaScript</h3>
-                    <p>Interactive websites</p>
-                </div>
-                <div class="skill-card">
-                    <span>🐙</span>
-                    <h3>Git & GitHub</h3>
-                    <p>Version control</p>
-                </div>
+
             </div>
+
         </section>
+
 
         <!-- PROJECTS -->
         <section class="section container" id="projects">
-            <span class="eyebrow">MY RECENT WORK</span>
-            <h2 class="section-title">Featured <span>Projects</span></h2>
+
+            <div class="section-heading">
+                <span class="section-label">PORTFOLIO</span>
+                <h2>Mening loyihalarim</h2>
+                <p>Men yaratgan va ustida ishlayotgan loyihalar.</p>
+            </div>
 
             <div class="projects-grid">
-                <article class="project-card">
-                    <div class="project-image news-image">📰</div>
-                    <div class="project-info">
-                        <span class="project-type">WEB DEVELOPMENT</span>
-                        <h3>News Website</h3>
-                        <p>Yangiliklarni o‘qish va kuzatish uchun veb-sayt.</p>
-                        <a href="#" class="project-link">View Project ↗</a>
-                    </div>
-                </article>
 
                 <article class="project-card">
-                    <div class="project-image portfolio-image">💻</div>
+
+                    <div class="project-image project-image-one">
+                        <span>💻</span>
+                    </div>
+
                     <div class="project-info">
-                        <span class="project-type">PERSONAL PROJECT</span>
+                        <span class="project-category">WEB DEVELOPMENT</span>
                         <h3>My Portfolio</h3>
-                        <p>Shaxsiy ishlarim va ko‘nikmalarim to‘plami.</p>
-                        <a href="#home" class="project-link">View Project ↗</a>
+
+                        <p>
+                            Shaxsiy portfolio saytim. HTML, CSS va
+                            JavaScript yordamida yaratilgan.
+                        </p>
+
+                        <div class="project-tech">
+                            <span>HTML</span>
+                            <span>CSS</span>
+                            <span>JavaScript</span>
+                        </div>
+
+                        <a href="https://github.com/abduqodirovshukrullo13/my-portfolio"
+                           target="_blank" rel="noopener noreferrer"
+                           class="project-link">
+                            GitHub’da ko‘rish ↗
+                        </a>
                     </div>
+
                 </article>
 
-                <article class="project-card">
-                    <div class="project-image future-image">🚀</div>
-                    <div class="project-info">
-                        <span class="project-type">COMING SOON</span>
-                        <h3>Future Project</h3>
-                        <p>Yangi loyihalar tez orada qo‘shiladi.</p>
-                        <a href="#contact" class="project-link">Stay tuned ↗</a>
+                <article class="project-card coming-soon">
+
+                    <div class="project-image project-image-two">
+                        <span>📰</span>
                     </div>
+
+                    <div class="project-info">
+                        <span class="project-category">COMING SOON</span>
+                        <h3>Yangi loyiha</h3>
+
+                        <p>
+                            Yangi va foydali dasturiy loyihalar
+                            ustida ishlash davom etmoqda.
+                        </p>
+
+                        <div class="project-tech">
+                            <span>Python</span>
+                            <span>Django</span>
+                        </div>
+
+                        <span class="project-link">Tez orada...</span>
+                    </div>
+
                 </article>
+
             </div>
+
         </section>
+
 
         <!-- CONTACT -->
-        <section class="section container" id="contact">
-            <span class="eyebrow">LET'S CONNECT</span>
-            <h2 class="section-title">Contact <span>Me</span></h2>
+        <section class="section contact-section" id="contact">
 
-            <div class="contact-box">
-                <h3>Have a project in mind?</h3>
-                <p>Men bilan bog‘laning va g‘oyalaringizni muhokama qilamiz.</p>
-                <a href="mailto:your-email@example.com" class="btn primary-btn">
-                    Send Email →
+            <div class="container contact-content">
+
+                <span class="section-label">ALOQA</span>
+
+                <h2>
+                    Birgalikda yangi <span>loyihalar</span> yaratamiz!
+                </h2>
+
+                <p>
+                    Mening loyihalarim va dasturlash faoliyatimni
+                    GitHub sahifam orqali kuzatishingiz mumkin.
+                </p>
+
+                <a href="https://github.com/abduqodirovshukrullo13"
+                   target="_blank" rel="noopener noreferrer"
+                   class="btn primary-btn">
+                    GitHub profilim ↗
                 </a>
+
             </div>
+
         </section>
+
     </main>
+
 
     <!-- FOOTER -->
     <footer class="footer">
         <div class="container footer-content">
-            <a href="#home" class="logo">DEV<span>.</span></a>
-            <p>© <span id="year"></span> My Portfolio. All rights reserved.</p>
-            <a href="#home">Back to top ↑</a>
+
+            <a href="#home" class="logo">
+                Shukrullo<span>.</span>
+            </a>
+
+            <p>
+                © <span id="currentYear"></span> Shukrullo Developer.
+                Barcha huquqlar himoyalangan.
+            </p>
+
+            <a href="#home" class="back-top">↑</a>
+
         </div>
     </footer>
+
+
+    <script src="js/script.js"></script>
 
 </body>
 </html>
