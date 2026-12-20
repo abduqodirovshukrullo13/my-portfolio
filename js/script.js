@@ -1,128 +1,143 @@
 
-// ================================
-// 1. DARK / LIGHT MODE
-// ================================
-
-const themeToggle = document.getElementById("themeToggle");
-const body = document.body;
-
-// Oldin tanlangan mavzuni tekshirish
-const savedTheme = localStorage.getItem("portfolio-theme");
-
-if (savedTheme === "light") {
-    body.classList.add("light-theme");
-    themeToggle.textContent = "🌙";
-} else {
-    themeToggle.textContent = "☀️";
-}
-
-// Mavzuni almashtirish
-themeToggle.addEventListener("click", () => {
-    body.classList.toggle("light-theme");
-
-    const isLight = body.classList.contains("light-theme");
-
-    themeToggle.textContent = isLight ? "🌙" : "☀️";
-
-    localStorage.setItem(
-        "portfolio-theme",
-        isLight ? "light" : "dark"
-    );
-});
-
-
-// ================================
-// 2. MOBILE MENU
-// ================================
+// ========================================
+// 1. MOBILE MENU
+// ========================================
 
 const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
+const navLinks = document.querySelector(".nav-links");
 
-menuToggle.addEventListener("click", () => {
-    navLinks.classList.toggle("active");
+if (menuToggle && navLinks) {
 
-    menuToggle.textContent =
-        navLinks.classList.contains("active") ? "✕" : "☰";
-});
+    menuToggle.addEventListener("click", () => {
+        navLinks.classList.toggle("active");
 
-// Menyudagi havola bosilganda menyuni yopish
-document.querySelectorAll(".nav-links a").forEach(link => {
-    link.addEventListener("click", () => {
-        navLinks.classList.remove("active");
-        menuToggle.textContent = "☰";
+        menuToggle.textContent =
+            navLinks.classList.contains("active") ? "✕" : "☰";
     });
-});
+
+    // Menyu havolasi bosilganda yopiladi
+    document.querySelectorAll(".nav-links a").forEach(link => {
+
+        link.addEventListener("click", () => {
+            navLinks.classList.remove("active");
+            menuToggle.textContent = "☰";
+        });
+
+    });
+}
 
 
-// ================================
-// 3. AUTOMATIC YEAR
-// ================================
-
-const currentYear = document.getElementById("currentYear");
-
-currentYear.textContent = new Date().getFullYear();
-
-
-// ================================
-// 4. SCROLL ANIMATIONS
-// ================================
+// ========================================
+// 2. SCROLL ANIMATION
+// ========================================
 
 const animatedElements = document.querySelectorAll(
-    ".section-heading, .about-card, .skill-card, .project-card, .contact-content"
+    ".section-heading, .about-content, .skill-card, .project-card, .collab-content"
 );
 
-animatedElements.forEach(element => {
-    element.style.opacity = "0";
-    element.style.transform = "translateY(25px)";
-    element.style.transition = "opacity .7s ease, transform .7s ease";
-});
+if ("IntersectionObserver" in window) {
 
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.style.opacity = "1";
-            entry.target.style.transform = "translateY(0)";
+    const observer = new IntersectionObserver((entries) => {
 
-            observer.unobserve(entry.target);
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add("visible");
+
+                observer.unobserve(entry.target);
+            }
+
+        });
+
+    }, {
+        threshold: 0.15
+    });
+
+    animatedElements.forEach(element => {
+        element.classList.add("reveal");
+        observer.observe(element);
+    });
+
+}
+
+
+// ========================================
+// 3. NAVBAR SCROLL EFFECT
+// ========================================
+
+const navbar = document.querySelector(".navbar");
+
+if (navbar) {
+
+    function updateNavbar() {
+
+        if (window.scrollY > 50) {
+
+            navbar.style.background = "rgba(8, 11, 22, 0.95)";
+            navbar.style.boxShadow = "0 5px 30px rgba(0,0,0,0.25)";
+
+        } else {
+
+            navbar.style.background = "rgba(8, 11, 22, 0.55)";
+            navbar.style.boxShadow = "none";
+
         }
+
+    }
+
+    window.addEventListener("scroll", updateNavbar);
+
+    updateNavbar();
+}
+
+
+// ========================================
+// 4. PROJECT CARD ANIMATION
+// ========================================
+
+document.querySelectorAll(".project-card").forEach(card => {
+
+    card.addEventListener("mouseenter", () => {
+        card.style.transform = "translateY(-9px)";
     });
-}, {
-    threshold: 0.12
+
+    card.addEventListener("mouseleave", () => {
+        card.style.transform = "";
+    });
+
 });
 
-animatedElements.forEach(element => {
-    observer.observe(element);
-});
 
+// ========================================
+// 5. LANGUAGE SWITCHER
+// ========================================
 
-// ================================
-// 5. ACTIVE NAVIGATION
-// ================================
+const languageSelect = document.querySelector(".language-select");
 
-const sections = document.querySelectorAll("main section[id]");
-const navigationLinks = document.querySelectorAll(".nav-links a");
+if (languageSelect) {
 
-window.addEventListener("scroll", () => {
-    let currentSection = "";
+    languageSelect.addEventListener("change", function () {
 
-    sections.forEach(section => {
-        const sectionTop = section.offsetTop - 130;
-        const sectionBottom = sectionTop + section.offsetHeight;
-
-        if (
-            window.scrollY >= sectionTop &&
-            window.scrollY < sectionBottom
-        ) {
-            currentSection = section.getAttribute("id");
+        if (this.value) {
+            this.form.submit();
         }
+
     });
 
-    navigationLinks.forEach(link => {
-        link.style.color =
-            link.getAttribute("href") === `#${currentSection}`
-                ? "var(--primary)"
-                : "";
-    });
-});
+}
 
-console.log("Shukrullo Developer Portfolio ishga tushdi!");
+
+// ========================================
+// 6. ACCESSIBILITY
+// ========================================
+
+const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+);
+
+if (prefersReducedMotion.matches) {
+
+    document.documentElement.classList.add("reduce-motion");
+
+}
