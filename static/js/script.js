@@ -1,211 +1,207 @@
 
 /* =========================================
-   1. MOBILE NAVIGATION
+   PREMIUM PORTFOLIO JAVASCRIPT
 ========================================= */
 
-const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.querySelector(".nav-links");
+document.addEventListener("DOMContentLoaded", () => {
 
-if (menuToggle && navLinks) {
+    // 1. ELEMENTLARNI TANLASH
+    const header = document.querySelector(".site-header");
+    const menuToggle = document.getElementById("menu-toggle");
+    const navLinks = document.getElementById("nav-links");
 
-    menuToggle.addEventListener("click", () => {
+    // 2. NAVBAR SCROLL EFFEKTI
+    function handleHeaderScroll() {
+        if (!header) return;
 
-        const isOpen = navLinks.classList.toggle("active");
+        if (window.scrollY > 40) {
+            header.classList.add("scrolled");
+        } else {
+            header.classList.remove("scrolled");
+        }
+    }
 
-        menuToggle.textContent = isOpen ? "✕" : "☰";
-
-        menuToggle.setAttribute("aria-expanded", String(isOpen));
-
+    window.addEventListener("scroll", handleHeaderScroll, {
+        passive: true
     });
 
-    // Menu link bosilganda menyuni yopish
-    navLinks.querySelectorAll("a").forEach(link => {
+    handleHeaderScroll();
 
-        link.addEventListener("click", () => {
 
-            navLinks.classList.remove("active");
+    // 3. MOBIL MENYU
+    if (menuToggle && navLinks) {
 
-            menuToggle.textContent = "☰";
+        menuToggle.setAttribute("aria-expanded", "false");
 
-            menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.addEventListener("click", () => {
+            const isOpen = navLinks.classList.toggle("active");
 
+            menuToggle.classList.toggle("active", isOpen);
+            menuToggle.setAttribute("aria-expanded", String(isOpen));
+        });
+
+        // Menyudagi havolani bosganda menyu yopiladi
+        navLinks.querySelectorAll("a").forEach(link => {
+            link.addEventListener("click", () => {
+                navLinks.classList.remove("active");
+                menuToggle.classList.remove("active");
+                menuToggle.setAttribute("aria-expanded", "false");
+            });
+        });
+
+        // Menyudan tashqarini bosganda yopiladi
+        document.addEventListener("click", (event) => {
+            const clickedInside =
+                navLinks.contains(event.target) ||
+                menuToggle.contains(event.target);
+
+            if (!clickedInside) {
+                navLinks.classList.remove("active");
+                menuToggle.classList.remove("active");
+                menuToggle.setAttribute("aria-expanded", "false");
+            }
+        });
+    }
+
+
+    // 4. SCROLL REVEAL ANIMATSIYASI
+    const revealElements = document.querySelectorAll(`
+        .section-heading,
+        .about-image,
+        .about-text,
+        .skill-card,
+        .project-card,
+        .contact-image,
+        .contact-info
+    `);
+
+    revealElements.forEach(element => {
+        element.classList.add("reveal");
+    });
+
+    if ("IntersectionObserver" in window) {
+
+        const revealObserver = new IntersectionObserver(
+            (entries, observer) => {
+
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("visible");
+
+                        observer.unobserve(entry.target);
+                    }
+                });
+
+            },
+            {
+                threshold: 0.12,
+                rootMargin: "0px 0px -40px 0px"
+            }
+        );
+
+        revealElements.forEach(element => {
+            revealObserver.observe(element);
+        });
+
+    } else {
+        revealElements.forEach(element => {
+            element.classList.add("visible");
+        });
+    }
+
+
+    // 5. KARTOCHKALARGA STAGGER EFFEKTI
+    const cardGroups = [
+        ".skills-grid",
+        ".projects-grid"
+    ];
+
+    cardGroups.forEach(selector => {
+
+        const cards = document.querySelectorAll(
+            `${selector} > *`
+        );
+
+        cards.forEach((card, index) => {
+            card.style.transitionDelay =
+                `${Math.min(index * 90, 450)}ms`;
         });
 
     });
 
-    // Menyudan tashqariga bosilganda yopish
-    document.addEventListener("click", event => {
 
-        const clickedInsideMenu =
-            navLinks.contains(event.target) ||
-            menuToggle.contains(event.target);
+    // 6. ANCHOR SCROLL
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
 
-        if (!clickedInsideMenu) {
+        link.addEventListener("click", event => {
 
-            navLinks.classList.remove("active");
+            const targetId = link.getAttribute("href");
 
-            menuToggle.textContent = "☰";
+            if (!targetId || targetId === "#") return;
 
-            menuToggle.setAttribute("aria-expanded", "false");
+            const target = document.querySelector(targetId);
 
-        }
+            if (target) {
+                event.preventDefault();
 
-    });
-
-}
-
-
-/* =========================================
-   2. SCROLL REVEAL ANIMATION
-========================================= */
-
-const animatedElements = document.querySelectorAll(
-    ".section-heading, .about-content, .skill-card, .project-card, .contact-container"
-);
-
-const prefersReducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-);
-
-if ("IntersectionObserver" in window && !prefersReducedMotion.matches) {
-
-    const observer = new IntersectionObserver((entries, observerInstance) => {
-
-        entries.forEach(entry => {
-
-            if (entry.isIntersecting) {
-
-                entry.target.classList.add("visible");
-
-                observerInstance.unobserve(entry.target);
-
+                target.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
             }
 
         });
 
-    }, {
-        threshold: 0.12
     });
 
-    animatedElements.forEach((element, index) => {
 
-        element.classList.add("reveal");
+    // 7. TUGMALAR UCHUN RIPPLE EFFEKTI
+    const buttons = document.querySelectorAll(`
+        .primary-btn,
+        .secondary-btn,
+        .github-button,
+        .telegram-button
+    `);
 
-        // Kartalar ketma-ket chiqishi
-        if (
-            element.classList.contains("skill-card") ||
-            element.classList.contains("project-card")
-        ) {
-            element.style.transitionDelay = `${(index % 4) * 100}ms`;
-        }
+    buttons.forEach(button => {
 
-        observer.observe(element);
+        button.addEventListener("click", event => {
+
+            const ripple = document.createElement("span");
+            const rect = button.getBoundingClientRect();
+
+            const size = Math.max(rect.width, rect.height);
+
+            ripple.className = "button-ripple";
+
+            ripple.style.width = `${size}px`;
+            ripple.style.height = `${size}px`;
+            ripple.style.left = `${event.clientX - rect.left - size / 2}px`;
+            ripple.style.top = `${event.clientY - rect.top - size / 2}px`;
+
+            button.querySelector(".button-ripple")?.remove();
+            button.appendChild(ripple);
+
+            ripple.addEventListener("animationend", () => {
+                ripple.remove();
+            });
+
+        });
 
     });
 
-}
 
+    // 8. FOOTERDA JORIY YIL
+    const yearElement = document.querySelector("[data-current-year]");
 
-/* =========================================
-   3. NAVBAR SCROLL EFFECT
-========================================= */
-
-const navbar = document.querySelector(".navbar");
-
-function updateNavbar() {
-
-    if (!navbar) return;
-
-    if (window.scrollY > 40) {
-
-        navbar.style.background = "rgba(8, 11, 22, 0.96)";
-
-        navbar.style.boxShadow =
-            "0 8px 30px rgba(0, 0, 0, 0.25)";
-
-    } else {
-
-        navbar.style.background = "rgba(8, 11, 22, 0.75)";
-
-        navbar.style.boxShadow = "none";
-
+    if (yearElement) {
+        yearElement.textContent = new Date().getFullYear();
     }
 
-}
 
-window.addEventListener("scroll", updateNavbar, {
-    passive: true
+    // 9. SAHIFA YUKLANGANDA
+    document.body.classList.add("page-loaded");
+
+    console.log("Portfolio JavaScript muvaffaqiyatli ishga tushdi!");
 });
-
-updateNavbar();
-
-
-/* =========================================
-   4. PROJECT CARD EFFECT
-========================================= */
-
-document.querySelectorAll(".project-card").forEach(card => {
-
-    card.addEventListener("mouseenter", () => {
-
-        card.style.transform = "translateY(-9px)";
-
-    });
-
-    card.addEventListener("mouseleave", () => {
-
-        card.style.transform = "";
-
-    });
-
-});
-
-
-/* =========================================
-   5. LANGUAGE SELECTOR
-========================================= */
-
-// Til almashtirish HTML form ichidagi onchange
-// orqali Django set_language manziliga yuboriladi.
-// Shu sababli bu yerda ikkinchi submit kerak emas.
-
-
-/* =========================================
-   6. CURRENT YEAR
-========================================= */
-
-// Footer matnini JavaScript orqali o‘zgartirmaymiz.
-// Chunki uning tarjimasini Django boshqaradi.
-
-
-/* =========================================
-   7. IMAGE LOADING CHECK
-========================================= */
-
-document.querySelectorAll("img").forEach(image => {
-
-    image.addEventListener("error", () => {
-
-        console.warn(
-            "Rasm yuklanmadi. Fayl manzilini tekshiring:",
-            image.getAttribute("src")
-        );
-
-    });
-
-});
-
-
-/* =========================================
-   8. CONSOLE MESSAGE
-========================================= */
-
-console.log(
-    "%cSHUKRULLO PORTFOLIO",
-    "color: #a78bfa; font-size: 20px; font-weight: bold;"
-);
-
-console.log(
-    "%cWelcome to my developer portfolio!",
-    "color: #38bdf8; font-size: 12px;"
-);
