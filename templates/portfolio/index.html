@@ -1,4 +1,4 @@
-
+```html
 {% load i18n static %}
 {% get_current_language as LANGUAGE_CODE %}
 
@@ -7,10 +7,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>{% trans "Shukrullo | Developer Portfolio" %}</title>
 
+    <meta name="description" content="{% trans 'Shukrullo shaxsiy dasturchi portfoliosi. Loyihalar, ko‘nikmalar va dasturlash.' %}">
+    <meta name="theme-color" content="#080b16">
+
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 </head>
 
@@ -18,7 +24,18 @@
 
     <!-- NAVBAR -->
     <header class="navbar">
+
         <a href="#home" class="logo">SHUKRULLO<span>.</span></a>
+
+        <!-- MOBILE MENU BUTTON -->
+        <button
+            type="button"
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="{% trans 'Menyuni ochish' %}"
+            aria-expanded="false">
+            ☰
+        </button>
 
         <nav class="nav-links">
             <a href="#home">{% trans "Bosh sahifa" %}</a>
@@ -31,23 +48,27 @@
         <!-- LANGUAGE SWITCHER -->
         <form action="{% url 'set_language' %}" method="post" class="language-switcher">
             {% csrf_token %}
-            <input type="hidden" name="next" value="{{ request.get_full_path }}">
 
-            <select name="language" class="language-select"
-                    onchange="this.form.submit()">
+            <input
+                type="hidden"
+                name="next"
+                value="{{ request.get_full_path }}">
+
+            <select
+                name="language"
+                class="language-select"
+                aria-label="{% trans 'Tilni tanlash' %}"
+                onchange="this.form.submit()">
 
                 <option value="uz" {% if LANGUAGE_CODE == 'uz' %}selected{% endif %}>
-                    <img src="https://flagcdn.com/24x18/uz.png" width="20" alt="UZ">
-                    uz O‘zbekcha
+                    🇺🇿 O‘zbekcha
                 </option>
 
                 <option value="en" {% if LANGUAGE_CODE == 'en' %}selected{% endif %}>
-                    <img src="https://flagcdn.com/24x18/gb.png" width="20" alt="GB">
                     🇬🇧 English
                 </option>
 
                 <option value="ru" {% if LANGUAGE_CODE == 'ru' %}selected{% endif %}>
-                    <img src="https://flagcdn.com/24x18/ru.png" width="20" alt="RU">
                     🇷🇺 Русский
                 </option>
 
@@ -57,6 +78,7 @@
         <a href="#contact" class="nav-button">
             {% trans "Bog‘lanish" %} ↗
         </a>
+
     </header>
 
 
@@ -68,18 +90,24 @@
         <div class="hero-container">
 
             <div class="hero-visual">
+
                 <div class="image-frame">
                     <div class="image-glow"></div>
-                    <img src="{% static 'images/profile.webp' %}" alt="{% trans 'Dasturchi' %}">
+
+                    <img
+                        src="{% static 'images/profile.webp' %}"
+                        alt="{% trans 'Shukrullo profil rasmi' %}">
                 </div>
 
                 <div class="floating-card">
                     <span class="floating-icon">💻</span>
+
                     <div>
-                        <strong>{% trans "Creative Developer" %}</strong>
-                        <small>{% trans "Design · Code · Create" %}</small>
+                        <strong>Creative Developer</strong>
+                        <small>Design · Code · Create</small>
                     </div>
                 </div>
+
             </div>
 
 
@@ -90,7 +118,9 @@
                     {% trans "PORTFOLIOMGA XUSH KELIBSIZ" %}
                 </div>
 
-                <p class="hero-intro">{% trans "SALOM, MENING ISMIM" %}</p>
+                <p class="hero-intro">
+                    {% trans "SALOM, MENING ISMIM" %}
+                </p>
 
                 <h1>SHUKRULLO<span>.</span></h1>
 
@@ -106,6 +136,7 @@
                 </p>
 
                 <div class="hero-actions">
+
                     <a href="#projects" class="primary-btn">
                         {% trans "Loyihalarim" %} ↗
                     </a>
@@ -113,6 +144,7 @@
                     <a href="#about" class="secondary-btn">
                         {% trans "Men haqimda" %}
                     </a>
+
                 </div>
 
                 <div class="hero-social">
@@ -122,6 +154,7 @@
                 </div>
 
             </div>
+
         </div>
 
         <div class="hero-bottom">
@@ -136,24 +169,33 @@
     <section class="section about" id="about">
 
         <div class="section-heading">
+
             <span>01 / {% trans "MEN HAQIMDA" %}</span>
-            <h2>{% trans "Men haqimda" %}<span>.</span></h2>
+
+            <h2>
+                {% trans "Men haqimda" %}<span>.</span>
+            </h2>
+
         </div>
 
         <div class="about-content">
 
             <div class="about-image">
-                <img src="{% static 'images/developer.webp' %}" alt="{% trans 'Dasturchi' %}">
+                <img
+                    src="{% static 'images/developer.webp' %}"
+                    alt="{% trans 'Dasturchi' %}"
+                    loading="lazy">
             </div>
 
             <div class="about-text">
+
                 <h3>{% trans "Men — Shukrullo" %}</h3>
 
                 <p>
                     {% blocktrans trimmed %}
                     Dasturlash, zamonaviy texnologiyalar va
                     kreativ loyihalar yaratishga qiziqaman.
-                    Har bir  loyihada yangi bilim va tajriba
+                    Har bir loyihada yangi bilim va tajriba
                     orttirishga harakat qilaman.
                     {% endblocktrans %}
                 </p>
@@ -166,13 +208,15 @@
                 </p>
 
                 <div class="about-tags">
-                    <span>{% trans "Web Development" %}</span>
-                    <span>{% trans "Programming" %}</span>
-                    <span>{% trans "Creative Ideas" %}</span>
+                    <span>Web Development</span>
+                    <span>Programming</span>
+                    <span>Creative Ideas</span>
                 </div>
+
             </div>
 
         </div>
+
     </section>
 
 
@@ -180,9 +224,17 @@
     <section class="section skills" id="skills">
 
         <div class="section-heading">
+
             <span>02 / {% trans "MENING KO‘NIKMALARIM" %}</span>
-            <h2>{% trans "Texnologiyalar" %}<span>.</span></h2>
-            <p>{% trans "O‘rganayotgan va loyihalarimda foydalanadigan texnologiyalar." %}</p>
+
+            <h2>
+                {% trans "Texnologiyalar" %}<span>.</span>
+            </h2>
+
+            <p>
+                {% trans "O‘rganayotgan va loyihalarimda foydalanadigan texnologiyalar." %}
+            </p>
+
         </div>
 
         <div class="skills-grid">
@@ -190,28 +242,37 @@
             <article class="skill-card">
                 <div class="skill-icon">🌐</div>
                 <h3>HTML & CSS</h3>
-                <p>{% trans "Veb-sahifalar tuzilishi va zamonaviy dizayn yaratish." %}</p>
+                <p>
+                    {% trans "Veb-sahifalar tuzilishi va zamonaviy dizayn yaratish." %}
+                </p>
             </article>
 
             <article class="skill-card">
                 <div class="skill-icon">⚡</div>
                 <h3>JavaScript</h3>
-                <p>{% trans "Interaktiv elementlar va dinamik funksiyalar yaratish." %}</p>
+                <p>
+                    {% trans "Interaktiv elementlar va dinamik funksiyalar yaratish." %}
+                </p>
             </article>
 
             <article class="skill-card">
                 <div class="skill-icon">🐍</div>
                 <h3>Python & Django</h3>
-                <p>{% trans "Backend dasturlash va veb-platformalar ishlab chiqish." %}</p>
+                <p>
+                    {% trans "Backend dasturlash va veb-platformalar ishlab chiqish." %}
+                </p>
             </article>
 
             <article class="skill-card">
                 <div class="skill-icon">📦</div>
                 <h3>Git & GitHub</h3>
-                <p>{% trans "Kodlarni boshqarish va loyihalar ustida ishlash." %}</p>
+                <p>
+                    {% trans "Kodlarni boshqarish va loyihalar ustida ishlash." %}
+                </p>
             </article>
 
         </div>
+
     </section>
 
 
@@ -219,62 +280,107 @@
     <section class="section projects" id="projects">
 
         <div class="section-heading">
+
             <span>03 / {% trans "MENING ISHLARIM" %}</span>
-            <h2>{% trans "Loyihalarim" %}<span>.</span></h2>
-            <p>{% trans "Men yaratgan va ustida ishlayotgan loyihalar." %}</p>
+
+            <h2>
+                {% trans "Loyihalarim" %}<span>.</span>
+            </h2>
+
+            <p>
+                {% trans "Men yaratgan va ustida ishlayotgan loyihalar." %}
+            </p>
+
         </div>
 
         <div class="projects-grid">
 
+            <!-- PROJECT 1 -->
             <article class="project-card">
+
                 <div class="project-image">
-                    <img src="{% static 'images/portfolio.jpg' %}" alt="My Portfolio">
+
+                    <img
+                        src="{% static 'images/portfolio.webp' %}"
+                        alt="{% trans 'Shaxsiy portfolio loyihasi' %}"
+                        loading="lazy">
+
                     <span class="project-number">01</span>
+
                 </div>
 
                 <div class="project-info">
-                    <span class="project-type">{% trans "SHAXSIY VEB-SAYT" %}</span>
+
+                    <span class="project-type">
+                        {% trans "SHAXSIY VEB-SAYT" %}
+                    </span>
+
                     <h3>My Portfolio</h3>
+
                     <p>
                         {% blocktrans trimmed %}
                         Shaxsiy faoliyatim, ko‘nikmalarim
                         va loyihalarimni namoyish qiluvchi sayt.
                         {% endblocktrans %}
                     </p>
+
                     <div class="project-tech">
                         <span>HTML</span>
                         <span>CSS</span>
                         <span>JavaScript</span>
+                        <span>Django</span>
                     </div>
+
                 </div>
+
             </article>
 
 
+            <!-- PROJECT 2 -->
             <article class="project-card">
+
                 <div class="project-image">
-                    <img src="{% static 'images/kelajak-kasbim.webp' %}" alt="Kelajak Kasbim">
+
+                    <img
+                        src="{% static 'images/kelajak-kasbim.webp' %}"
+                        alt="{% trans 'Kelajak Kasbim loyihasi' %}"
+                        loading="lazy">
+
                     <span class="project-number">02</span>
+
                 </div>
 
                 <div class="project-info">
-                    <span class="project-type">{% trans "TA’LIM PLATFORMASI" %}</span>
+
+                    <span class="project-type">
+                        {% trans "TA’LIM PLATFORMASI" %}
+                    </span>
+
                     <h3>Kelajak Kasbim</h3>
+
                     <p>
                         {% blocktrans trimmed %}
                         Yoshlarning qiziqishlarini aniqlash
                         va ularga mos kasblarni tavsiya qilish platformasi.
                         {% endblocktrans %}
                     </p>
+
                     <div class="project-tech">
                         <span>Python</span>
                         <span>Django</span>
                         <span>AI</span>
                     </div>
-                    <span class="project-status">{% trans "Ishlab chiqilmoqda" %}</span>
+
+                    <span class="project-status">
+                        {% trans "Ishlab chiqilmoqda" %}
+                    </span>
+
                 </div>
+
             </article>
 
         </div>
+
     </section>
 
 
@@ -282,26 +388,45 @@
     <section class="section collaboration" id="contact">
 
         <div class="section-heading">
+
             <span>04 / {% trans "BOG‘LANISH" %}</span>
-            <h2>{% trans "Keling, bog‘lanamiz" %}<span>.</span></h2>
-            <p>{% trans "Men bilan tanishing va yangi loyihalar haqida suhbatlashing." %}</p>
+
+            <h2>
+                {% trans "Keling, bog‘lanamiz" %}<span>.</span>
+            </h2>
+
+            <p>
+                {% trans "Men bilan tanishing va yangi loyihalar haqida suhbatlashing." %}
+            </p>
+
         </div>
 
         <div class="contact-container">
 
             <div class="contact-image">
-                <img src="{% static 'images/developer.webp' %}" alt="My Portfolio">
+
+                <img
+                    src="{% static 'images/developer.webp' %}"
+                    alt="{% trans 'Dasturchi rasmi' %}"
+                    loading="lazy">
+
                 <div class="contact-image-overlay">
                     <span>SHUKRULLO.</span>
                     <p>Developer Portfolio</p>
                 </div>
+
             </div>
+
 
             <div class="contact-info">
 
-                <span class="contact-label">{% trans "BOG‘LANISH UCHUN" %}</span>
+                <span class="contact-label">
+                    {% trans "BOG‘LANISH UCHUN" %}
+                </span>
 
-                <h3>{% trans "Birgalikda katta g‘oyalar yaratamiz." %}</h3>
+                <h3>
+                    {% trans "Birgalikda katta g‘oyalar yaratamiz." %}
+                </h3>
 
                 <p>
                     {% blocktrans trimmed %}
@@ -313,22 +438,29 @@
 
                 <div class="contact-buttons">
 
-                    <a href="https://github.com"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="github-button">
+                    <a
+                        href="https://github.com/abduqodirovshukrullo13"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="github-button">
+
                         <span>⌘</span>
                         {% trans "GitHub sahifam" %}
                         <span class="arrow">↗</span>
+
                     </a>
 
-                    <a href="https://t.me/Shukrullo_Abduqodirov"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="telegram-button">
-                        <span>✈</span>
+
+                    <a
+                        href="https://t.me/Shukrullo_Abduqodirov"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="telegram-button">
+
+                        <span>✈️</span>
                         {% trans "Telegram orqali yozish" %}
                         <span class="arrow">↗</span>
+
                     </a>
 
                 </div>
@@ -341,12 +473,16 @@
             </div>
 
         </div>
+
     </section>
 
 
     <!-- FOOTER -->
     <footer class="footer">
-        <a href="#home" class="logo">SHUKRULLO<span>.</span></a>
+
+        <a href="#home" class="logo">
+            SHUKRULLO<span>.</span>
+        </a>
 
         <p>
             {% blocktrans trimmed %}
@@ -354,10 +490,15 @@
             {% endblocktrans %}
         </p>
 
-        <a href="#home">{% trans "Yuqoriga" %} ↑</a>
+        <a href="#home">
+            {% trans "Yuqoriga" %} ↑
+        </a>
+
     </footer>
 
 
+    <!-- JAVASCRIPT -->
     <script src="{% static 'js/script.js' %}" defer></script>
+
 </body>
 </html>
