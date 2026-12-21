@@ -1,6 +1,7 @@
 
 /* =========================================
    PREMIUM PORTFOLIO JAVASCRIPT
+   Stable Buttons Edition
 ========================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -10,15 +11,12 @@ document.addEventListener("DOMContentLoaded", () => {
     const menuToggle = document.getElementById("menu-toggle");
     const navLinks = document.getElementById("nav-links");
 
+
     // 2. NAVBAR SCROLL EFFEKTI
     function handleHeaderScroll() {
         if (!header) return;
 
-        if (window.scrollY > 40) {
-            header.classList.add("scrolled");
-        } else {
-            header.classList.remove("scrolled");
-        }
+        header.classList.toggle("scrolled", window.scrollY > 40);
     }
 
     window.addEventListener("scroll", handleHeaderScroll, {
@@ -40,7 +38,7 @@ document.addEventListener("DOMContentLoaded", () => {
             menuToggle.setAttribute("aria-expanded", String(isOpen));
         });
 
-        // Menyudagi havolani bosganda menyu yopiladi
+        // Menyu havolasi bosilganda yopiladi
         navLinks.querySelectorAll("a").forEach(link => {
             link.addEventListener("click", () => {
                 navLinks.classList.remove("active");
@@ -49,8 +47,8 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         });
 
-        // Menyudan tashqarini bosganda yopiladi
-        document.addEventListener("click", (event) => {
+        // Menyudan tashqariga bosilganda yopiladi
+        document.addEventListener("click", event => {
             const clickedInside =
                 navLinks.contains(event.target) ||
                 menuToggle.contains(event.target);
@@ -83,16 +81,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const revealObserver = new IntersectionObserver(
             (entries, observer) => {
-
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
-
                         entry.target.classList.add("visible");
-
                         observer.unobserve(entry.target);
                     }
                 });
-
             },
             {
                 threshold: 0.12,
@@ -111,23 +105,19 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    // 5. KARTOCHKALARGA STAGGER EFFEKTI
+    // 5. KARTOCHKALAR ANIMATSIYASI
     const cardGroups = [
         ".skills-grid",
         ".projects-grid"
     ];
 
     cardGroups.forEach(selector => {
-
-        const cards = document.querySelectorAll(
-            `${selector} > *`
-        );
+        const cards = document.querySelectorAll(`${selector} > *`);
 
         cards.forEach((card, index) => {
             card.style.transitionDelay =
                 `${Math.min(index * 90, 450)}ms`;
         });
-
     });
 
 
@@ -135,7 +125,6 @@ document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll('a[href^="#"]').forEach(link => {
 
         link.addEventListener("click", event => {
-
             const targetId = link.getAttribute("href");
 
             if (!targetId || targetId === "#") return;
@@ -150,45 +139,23 @@ document.addEventListener("DOMContentLoaded", () => {
                     block: "start"
                 });
             }
-
         });
-
     });
 
 
-    // 7. TUGMALAR UCHUN RIPPLE EFFEKTI
+    // 7. TUGMALAR O'LCHAMINI BARQAROR SAQLASH
     const buttons = document.querySelectorAll(`
         .primary-btn,
         .secondary-btn,
         .github-button,
-        .telegram-button
+        .telegram-button,
+        .nav-button
     `);
 
     buttons.forEach(button => {
-
-        button.addEventListener("click", event => {
-
-            const ripple = document.createElement("span");
-            const rect = button.getBoundingClientRect();
-
-            const size = Math.max(rect.width, rect.height);
-
-            ripple.className = "button-ripple";
-
-            ripple.style.width = `${size}px`;
-            ripple.style.height = `${size}px`;
-            ripple.style.left = `${event.clientX - rect.left - size / 2}px`;
-            ripple.style.top = `${event.clientY - rect.top - size / 2}px`;
-
-            button.querySelector(".button-ripple")?.remove();
-            button.appendChild(ripple);
-
-            ripple.addEventListener("animationend", () => {
-                ripple.remove();
-            });
-
+        button.addEventListener("click", () => {
+            button.blur();
         });
-
     });
 
 
